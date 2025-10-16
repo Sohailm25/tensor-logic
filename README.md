@@ -22,7 +22,18 @@ If you use `pre-commit`, install the hooks once via `pre-commit install`.
 For optional tutorial dependencies (Apple MLX + Weights & Biases logging), install:
 
 ```bash
-pip install -e .[examples]
+# zsh users: quote the extras spec to avoid glob expansion
+pip install -e '.[examples]'
+```
+
+When running tutorials straight from the source tree without installing the package,
+prepend `PYTHONPATH=.` so that the `examples/` package is importable.
+
+Want to benchmark several analogical-training schedules in one command? Launch the
+highlight sweep:
+
+```bash
+PYTHONPATH=. python3 -m examples.transparent_analogical_reasoning --mode sweep --passes 10
 ```
 
 ## Learn the Paper by Coding
@@ -33,6 +44,7 @@ The `docs/` directory contains a guided reading of the paper with links into the
 - `docs/library_usage.md` – short recipes that exercise the core APIs.
 - `docs/tutorials/neurosymbolic_recommendation.md` – build a neuro-symbolic recommendation pipeline end-to-end.
 - `docs/tutorials/mlx_xor_classifier.md` – train a neural network with MLX and bridge the weights back into tensor logic.
+- `docs/tutorials/transparent_analogical_reasoning.md` – explore temperature-controlled deduction vs analogy with full traces.
 
 Prefer working directly in notebooks? Each test under `tests/` doubles as an executable
 example; start with `tests/models/test_neural.py` to explore Section 4.1.

@@ -23,6 +23,7 @@ dev = [
 examples = [
   "mlx>=0.29",
   "wandb>=0.22",
+  "matplotlib>=3.7",
 ]
 
 [tool.pytest.ini_options]

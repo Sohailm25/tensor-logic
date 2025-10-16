@@ -9,6 +9,9 @@ try:
     import wandb
 except ModuleNotFoundError:  # pragma: no cover
     wandb = None  # type: ignore
+else:  # pragma: no cover
+    if not hasattr(wandb, "init"):
+        wandb = None  # type: ignore
 
 
 @contextmanager
