@@ -58,5 +58,6 @@ practice.
   3. Implement the tensor program and document it in `docs/`.
   4. Keep code comments focused on connecting mathematics to implementation.
 - Walk through the neuro-symbolic recommendation tutorial in `docs/tutorials/neurosymbolic_recommendation.md` for a full pipeline example.
+- Explore the MLX XOR classifier in `docs/tutorials/mlx_xor_classifier.md` to see tensor logic parameters trained on-device.
 
 Happy translating theory into code!
