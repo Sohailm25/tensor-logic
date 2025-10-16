@@ -19,6 +19,12 @@ python3 -m pytest  # run the full validation suite
 
 If you use `pre-commit`, install the hooks once via `pre-commit install`.
 
+For optional tutorial dependencies (Apple MLX + Weights & Biases logging), install:
+
+```bash
+pip install -e .[examples]
+```
+
 ## Learn the Paper by Coding
 
 The `docs/` directory contains a guided reading of the paper with links into the code:
@@ -26,6 +32,7 @@ The `docs/` directory contains a guided reading of the paper with links into the
 - `docs/paper_companion.md` – section-by-section outline mapping paper concepts to modules.
 - `docs/library_usage.md` – short recipes that exercise the core APIs.
 - `docs/tutorials/neurosymbolic_recommendation.md` – build a neuro-symbolic recommendation pipeline end-to-end.
+- `docs/tutorials/mlx_xor_classifier.md` – train a neural network with MLX and bridge the weights back into tensor logic.
 
 Prefer working directly in notebooks? Each test under `tests/` doubles as an executable
 example; start with `tests/models/test_neural.py` to explore Section 4.1.
