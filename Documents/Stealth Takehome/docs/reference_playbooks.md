@@ -3,6 +3,65 @@ ABOUTME: Provides IaC, service scaffold, data/retrieval, and scheduling/router g
 
 # Reference Playbooks (Proposal-Only)
 
+## Diagrams (for quick orientation)
+```mermaid
+flowchart LR
+ Dev[Dev pushes to git] --> Repo[Repo (IaC + Helm + services)]
+ Repo -->|Argo CD sync| Cluster[Kubernetes Cell]
+ Cluster --> GPUOp[NVIDIA GPU Operator]
+ Cluster --> HelmApps[Platform Helm Charts]
+ HelmApps --> GW[API Gateway]
+ HelmApps --> Router[Request Router]
+ HelmApps --> Serving[LLM Serving Pool]
+ HelmApps --> Retrieval[Retrieval + Vector DB]
+ HelmApps --> Obs[Observability Stack]
+ Obs --> Control[Control Plane Dashboards]
+```
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Gateway
+  participant Router
+  participant Retrieval
+  participant VectorDB
+  participant Model
+  Client->>Gateway: POST /v1/rag/chat/completions (stream)
+  Gateway->>Router: RouteRequest (context_len, tools, policy)
+  Router->>Retrieval: fetch context (tenant ACL)
+  Retrieval->>VectorDB: dense+BM25 search
+  VectorDB-->>Retrieval: top-K docs
+  Retrieval-->>Router: reranked context
+  Router->>Model: stream prompt with citations
+  Model-->>Gateway: streamed tokens
+  Gateway-->>Client: SSE/WebSocket stream
+```
+
+```mermaid
+flowchart TD
+  subgraph RoutingScorer
+    Metrics[Latency/queue/cost/util/health]
+    Policy[Region/tier/cost caps/residency]
+    Score[Score backends + hedge?]
+  end
+  RouterInput[Request + policy + metrics] --> Metrics
+  RouterInput --> Policy
+  Metrics --> Score
+  Policy --> Score
+  Score --> Decision[Chosen backend(s)]
+  Decision --> GWReturn[Gateway streams via chosen backend]
+```
+
+```mermaid
+flowchart LR
+  Source[Docs/Data sources] --> Parse[Parsing/Extraction]
+  Parse --> Chunk[Chunking (semantic/recursive/sentence)]
+  Chunk --> Embed[Embeddings (BGE-M3 etc.)]
+  Embed --> StoreText[Object Store + Metadata]
+  Embed --> Vectors[Vector DB (pgvector/Qdrant/Milvus)]
+  Vectors --> Eval[Offline eval (MRR/nDCG, faithfulness)]
+```
+
 ## 1) IaC + GitOps Baseline (Terraform/Helm/Argo) — blueprint
 - **Objective**: Document how to stand up a repeatable cell (no apply here). Use as runbook when green-lit.
 - **Terraform modules to define** (inputs/outputs only):
@@ -66,8 +125,26 @@ ABOUTME: Provides IaC, service scaffold, data/retrieval, and scheduling/router g
 - JPMorgan: PII redaction + multi-tenant streaming/backpressure; bake redaction into retrieval/generation path and enforce WebSocket backpressure handling.
 - Jack Henry: Go operators and Kubernetes CRDs; leverage for Fleet Manager/cluster registration controllers if needed.
 
-## 6) Open Items / Requests for Later Clarification
+## 6) Alternatives & Tradeoffs (quick reference)
+- **Inference**: vLLM (flexible, strong batching) vs TensorRT-LLM (max throughput, build complexity) vs SGLang (structured JSON) vs TGI (fast proto). Choose by model stability and ops cost.
+- **Vector DB**: pgvector (<1M, SQL ease), Qdrant (<100M, good filters), Milvus/Zilliz (100M+, HA), Pinecone (managed/SOC2 fast start), Weaviate (multimodal/GraphQL).
+- **Orchestration**: Dagster (asset-centric), Airflow (mature scheduling), Kubeflow (heavy but k8s-native ML), Prefect (lightweight, Pythonic).
+- **Scheduler**: Kueue (k8s-native quotas), Volcano (gang scheduling), Run:ai (commercial, fractions), Slurm (HPC batch; on-prem large clusters).
+- **Embeddings**: BGE-M3 (self-host, multilingual), text-embedding-3-large (API, quality), E5-mistral-7b-instruct (long context), nomic-embed-text (fast, open).
+- **Rerankers**: Cohere v3 (highest accuracy API), BGE-Reranker-v2-m3 (self-host), Jina Reranker (balance), ColBERTv2 (if passage-level late interaction desired).
+- **Gateways**: Go custom (low latency), Envoy/Contour/Nginx with Lua filters (if preferring off-the-shelf), FastAPI-only (simpler but higher latency).
+- **Storage**: Object store (S3/GCS/MinIO) default; consider WekaFS/GPFS/Lustre for rack-scale shared FS—needs storage SME.
+
+## 7) Open Items / Requests for Later Clarification
 - TLS/cert management choice per environment (ACM vs Cert-Manager vs on-prem CA).
 - Preferred managed secret store (AWS Secrets Manager, GCP Secret Manager, HashiCorp Vault, on-prem KMS/HSM).
 - Data residency policies per tenant; which regions are hard constraints vs soft preferences.
 - Compliance scope (SOC2 only vs HIPAA/PCI) to finalize logging/retention posture.
+
+## 8) Enhancement ideas to make this truly all-in-one (future doc work)
+- Add provider-specific tfvars examples (AWS/CoreWeave/RunPod/on-prem) with minimal sane defaults and cost notes.
+- Include latency/cost budgeting worksheets (spreadsheets or Markdown tables) per tier and provider.
+- Add “Monday playbook” checklists per role (SRE, ML Eng, App Dev) with 30/60/90-day maturity ladders.
+- Provide sample OTEL spans/metric names and Grafana dashboard JSON stubs.
+- Offer security/compliance appendix with log retention matrix and data-flow diagrams annotated for PII.
+- Supply FAQ with decision trees: “When to choose tier?”, “When to rerank?”, “When to hedge requests?”.
