@@ -1,0 +1,4 @@
+- Page 1: Problem definition + requirements + what is implemented.
+- Sections: personas, success metrics; control vs data plane; model tiers (S/M/L/XL) with GPU + quantization; infra tiers onboarding (AWS/GCP/Azure, CoreWeave/Scaleway, RunPod/Modal, on-prem 2-node and multi-rack 5k GPU); scheduling/routing algorithms + UI; RAG pipeline (ingestion/retrieval/generation/evals); observability and SRE; security/compliance; CI/CD + repo structure; cost model; implementation timeline; tradeoffs and alternatives; risks; appendices (commands, configs, runbooks).
+- Integrations with Sohail experience: Wendy's latency/routing lessons, JPMorgan streaming/backpressure/PII redaction, Jack Henry Kubernetes operators in Go.
+- Call out gaps: storage systems (WekaFS/GPFS), Circuit breaker frameworks (if not used), compliance specifics for HIPAA/PCI, HPC networking operations.
