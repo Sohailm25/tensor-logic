@@ -148,3 +148,104 @@ flowchart LR
 - Provide sample OTEL spans/metric names and Grafana dashboard JSON stubs.
 - Offer security/compliance appendix with log retention matrix and data-flow diagrams annotated for PII.
 - Supply FAQ with decision trees: “When to choose tier?”, “When to rerank?”, “When to hedge requests?”.
+
+## 9) Provider tfvars / values overlays (reference only)
+- **AWS (EKS, H100)** — indicative on-demand 8×H100 hourly is region-dependent; refresh via AWS calculator before launch.
+```hcl
+# infra/terraform/envs/prod-us-east-1/terraform.tfvars
+cluster_name       = "rag-prod-use1"
+region             = "us-east-1"
+instance_type      = "p5.48xlarge" # 8×H100
+node_desired       = 2
+node_min           = 1
+node_max           = 4
+gpu_node_labels    = { "gpu.nvidia.com/class" = "H100", "tier" = "tier3-4" }
+```
+```yaml
+# infra/helm/platform/values/aws-use1.yaml (excerpt)
+nodeSelector:
+  gpu.nvidia.com/class: H100
+tolerations:
+  - key: "nvidia.com/gpu"
+    operator: "Exists"
+storageClass: gp3
+ingress:
+  className: alb
+```
+- **GCP (GKE a3-highgpu-8g, ~USD 88.49/hr on-demand as of 2025-12)** citeturn0search2
+```hcl
+cluster_name    = "rag-gcp-uc1"
+zone            = "us-central1-a"
+machine_type    = "a3-highgpu-8g"
+node_count      = 2
+gpu_labels      = { "gpu.nvidia.com/class" = "H100", "tier" = "tier3-4" }
+```
+- **CoreWeave (H100 NVL, on-demand example ~USD 49.24/hr for 8×H100 pod) as of 2025-12** citeturn0search1turn0search3
+```yaml
+# values-coreweave.yaml
+nodeSelector:
+  gpu.nvidia.com/class: H100_NVLINK
+resources:
+  limits:
+    nvidia.com/gpu: 2   # TP=2 for 70B
+storageClass: triton-default
+```
+- **RunPod (H100 dedicated pods ~USD 2.59–2.99/hr per GPU as of 2025-12)** citeturn0search6
+```yaml
+# runpod-endpoint-config.yaml (conceptual)
+gpu: H100
+image: ghcr.io/org/vllm-openai:latest
+env:
+  MODEL_NAME: meta-llama/Llama-3.1-8B-Instruct
+replicas: 2
+autoscale: disabled
+network: dedicated
+```
+- **On-prem (rack cell)**: capture IPMI creds, VLANs, IB fabric IDs; point MetalLB address pool; storageClass `local-nvme`; mirror GPU Operator values with pinned driver version.
+
+## 10) Latency & cost budgeting worksheets (reference)
+- **Targets (P99 FTL)**: Tier S 100–500ms; Tier M 300–500ms; Tier L ≤1s; Tier XL ≤2s (admission-controlled).
+- **Example cost per 1K tokens (indicative; refresh monthly)**:
+| Tier | GPU/provider | Throughput (tok/s per GPU, assumed) | $/GPU-hr | Cost per 1K toks |
+| --- | --- | --- | --- | --- |
+| S | RTX 4090 RunPod | 500 | 0.44 | ~0.0009 |
+| M | A100-40 RunPod | 200 | 1.89 | ~0.0095 |
+| L | 2×H100 CoreWeave | 80 | 12.31 (≈2×6.155) | ~0.154 |
+| XL | 8×H100 CoreWeave | 20 | 49.24 | ~2.46 |
+- **Per-request envelope**: `cost_per_req ≈ (tokens_in+tokens_out)/throughput * $/GPU-hr / 3600`. Keep 20% headroom for variance.
+- **Tracking**: add a budgeting sheet (future) keyed by tier/provider/region with sliders for batch size and context length; enforce budgets in policy engine.
+
+## 11) Monday playbooks (role-based, reference)
+- **SRE (weekly)**: check GPU fleet health/XID; rotate one node pool with canary; review P99 & queue alerts; run smoke test on Tier S; validate backups/replication status.
+- **ML Engineer**: review offline eval deltas; reranker quality vs latency; update corpus manifests; propose model placements for forecasted demand; sanity-check prompt budgets.
+- **App Developer**: verify SDK compatibility with latest API; run contract tests; review cost/budget reports; trial tier-downgrade for low-priority routes.
+
+## 12) OTEL/Grafana stubs
+- **Span names**: `gw.request`, `router.select_backend`, `retrieval.dense`, `retrieval.rerank`, `llm.generate`, `stream.send_chunk`.
+- **Key attributes**: `tenant_id`, `model_id`, `backend_cluster`, `tier`, `context_tokens`, `tokens_in`, `tokens_out`, `route_decision`, `hedged`.
+- **Prom metrics** (add to scrape configs): `vllm_num_requests_running`, `vllm_num_requests_waiting`, `vllm_time_to_first_token_seconds`, `dcgm_gpu_utilization`, `dcgm_fb_used_bytes`, `router_backend_score`, `router_decision_time_ms`.
+- **Grafana panels to template**: P99 FTL by tier, queue depth by backend, GPU mem/util per flavor, cost per 1K tokens (from usage exporter), error rate by policy.
+
+## 13) Security & compliance appendix (PII-aware flow)
+```mermaid
+flowchart LR
+  Client --> GW
+  GW --> Guard[PII Detector/Redactor]
+  Guard --> Retrieval
+  Retrieval --> Model
+  Model --> PostCheck[Policy Check]
+  PostCheck --> GW --> Client
+  Audit[Audit Log] --- GW
+  Audit --- Retrieval
+  Audit --- Model
+```
+- **Data handling**: redact before LLM; tag chunks with ACL; encrypt in transit (mTLS intra-cluster) and at rest; immutable audit logs for admin actions.
+- **Retention (proposed defaults)**: API logs 30d, traces 7d hot/30d cold, metrics 15d, audit logs 1y (align with SOC2; tighten for HIPAA/PCI).
+- **Egress controls**: per-tenant flag to allow/deny external APIs; block PII-bearing prompts from leaving cell when disabled.
+
+## 14) FAQ / Decision trees (quick cues)
+- **Which tier?** If ctx <4K & simple Q&A → Tier S; general RAG/code → Tier M; complex reasoning/long ctx → Tier L; premium safety/accuracy → Tier XL with admission.
+- **When to rerank?** Default yes for Tier S/M (largest quality lift); optional for L/XL if latency budget tight and retrieval already narrow.
+- **Hedge or not?** Hedge critical paths when P99 SLO tight and cost budget allows; disable for bulk/low-priority traffic.
+- **Vector DB choice?** Start pgvector (<1M), move Qdrant (<100M), Milvus/Zilliz (>100M or HA), Pinecone if managed/SOC2 needed fast.
+- **Quantization choice?** Hopper/Blackwell: FP8/NVFP4; Ampere: INT8/AWQ; Ada/consumer: GGUF/INT4; avoid FP16 for large tiers unless quality demands.
