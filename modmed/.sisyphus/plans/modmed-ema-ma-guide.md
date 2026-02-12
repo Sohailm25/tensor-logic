@@ -79,17 +79,17 @@ Produce a complete, practice-specific training guide for new Medical Assistants 
 4. `guide/quick-reference-card.md` — One-page cheat sheet of key navigation paths (bonus deliverable)
 
 ### Definition of Done
-- [ ] Markdown guide covers ALL agreed visit types with step-by-step instructions
-- [ ] "Day in the Life" section covers pre-shift → patient rooming loop → end of day
-- [ ] Feature breakdown covers all MA-relevant EMA tabs/features
-- [ ] Every section has at least one `[SCREENSHOT]` placeholder with capture description
-- [ ] Pro Tips callouts for all 5 identified pain points
-- [ ] Practice-specific details (rooms, URLs, visit types) are prominent
-- [ ] No clinical decision guidance (what to diagnose, which medication)
-- [ ] No real PHI in examples
-- [ ] Version disclaimer (v7.12.7) present
-- [ ] Slides outline matches Markdown guide structure (derived, not independent)
-- [ ] Screenshot checklist is actionable for Maha
+- [x] Markdown guide covers ALL agreed visit types with step-by-step instructions
+- [x] "Day in the Life" section covers pre-shift → patient rooming loop → end of day
+- [x] Feature breakdown covers all MA-relevant EMA tabs/features
+- [x] Every section has at least one `[SCREENSHOT]` placeholder with capture description
+- [x] Pro Tips callouts for all 5 identified pain points
+- [x] Practice-specific details (rooms, URLs, visit types) are prominent
+- [x] No clinical decision guidance (what to diagnose, which medication)
+- [x] No real PHI in examples
+- [x] Version disclaimer (v7.12.7) present
+- [x] Slides outline matches Markdown guide structure (derived, not independent)
+- [x] Screenshot checklist is actionable for Maha
 
 ### Must Have
 - Day in the Life walkthrough (login → patients → logout)
@@ -237,9 +237,9 @@ Wave 3 (After Wave 2 — Parallel):
   - Maha's existing 5 slides (in her Google Slides titled "EMA Settings")
 
   **Acceptance Criteria**:
-  - [ ] All 8 questions presented clearly
-  - [ ] Answers recorded in `guide/maha-answers.md`
-  - [ ] At minimum, questions 1, 2, and 8 have answers before Tasks 4-7 begin
+  - [x] All 8 questions presented clearly
+  - [x] Answers recorded in `guide/maha-answers.md`
+  - [x] At minimum, questions 1, 2, and 8 have answers before Tasks 4-7 begin
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -297,11 +297,11 @@ Wave 3 (After Wave 2 — Parallel):
   - MedicalRecords.com review: https://www.medicalrecords.com/mrcbase/emr/modernizing-medicine-ema-dermatology
 
   **Acceptance Criteria**:
-  - [ ] `guide/research-notes.md` created with structured findings
-  - [ ] At least 5 video/article sources analyzed
-  - [ ] Key navigation paths documented (e.g., "Home → Office Flow → Waiting Room → Change Room")
-  - [ ] Button/field names extracted for accuracy in guide
-  - [ ] Findings organized by: Login, Navigation, Office Flow, Visit Management, Documentation, Orders, Photos
+  - [x] `guide/research-notes.md` created with structured findings
+  - [x] At least 5 video/article sources analyzed
+  - [x] Key navigation paths documented (e.g., "Home → Office Flow → Waiting Room → Change Room")
+  - [x] Button/field names extracted for accuracy in guide
+  - [x] Findings organized by: Login, Navigation, Office Flow, Visit Management, Documentation, Orders, Photos
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -354,13 +354,13 @@ Wave 3 (After Wave 2 — Parallel):
   - Maha's 5 existing slides (described in draft) — must align with, not contradict
 
   **Acceptance Criteria**:
-  - [ ] `guide/modmed-ema-ma-training-guide.md` exists with full ToC headers (no body content)
-  - [ ] `guide/modmed-ema-slides-outline.md` exists with slide number stubs
-  - [ ] Formatting conventions documented in guide header
-  - [ ] Version disclaimer present
-  - [ ] HIPAA screenshot notice present
-  - [ ] Markdown guide ToC has 8+ major sections
-  - [ ] Slides outline has 40+ slide stubs
+  - [x] `guide/modmed-ema-ma-training-guide.md` exists with full ToC headers (no body content)
+  - [x] `guide/modmed-ema-slides-outline.md` exists with slide number stubs
+  - [x] Formatting conventions documented in guide header
+  - [x] Version disclaimer present
+  - [x] HIPAA screenshot notice present
+  - [x] Markdown guide ToC has 8+ major sections
+  - [x] Slides outline has 40+ slide stubs
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -476,14 +476,14 @@ Wave 3 (After Wave 2 — Parallel):
   - Maha's existing slides — login flow, Office Flow, Account Settings must match
 
   **Acceptance Criteria**:
-  - [ ] Section covers: pre-shift, patient rooming loop, assisting provider, between patients, end of day
-  - [ ] At least 20 `[SCREENSHOT]` placeholders in this section alone
-  - [ ] At least 5 Pro Tips callouts
-  - [ ] At least 3 ⚠ Warning callouts
-  - [ ] All steps are numbered lists (no prose instruction paragraphs)
-  - [ ] Practice-specific details present (room numbers, URLs, location name)
-  - [ ] No clinical decision guidance
-  - [ ] No real PHI in examples
+  - [x] Section covers: pre-shift, patient rooming loop, assisting provider, between patients, end of day
+  - [x] At least 20 `[SCREENSHOT]` placeholders in this section alone
+  - [x] At least 5 Pro Tips callouts
+  - [x] At least 3 ⚠ Warning callouts
+  - [x] All steps are numbered lists (no prose instruction paragraphs)
+  - [x] Practice-specific details present (room numbers, URLs, location name)
+  - [x] No clinical decision guidance
+  - [x] No real PHI in examples
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -674,14 +674,14 @@ Wave 3 (After Wave 2 — Parallel):
   - Same as Task 4
 
   **Acceptance Criteria**:
-  - [ ] 15+ feature sections written (including Fee Ticket, Referrals, Consent Forms)
-  - [ ] At least 30 `[SCREENSHOT]` placeholders
-  - [ ] At least 8 Pro Tips callouts
-  - [ ] All 5 pain points have dedicated callout boxes
-  - [ ] Every feature has numbered step-by-step instructions
-  - [ ] Cross-references to "Day in the Life" where relevant
-  - [ ] No provider-only features documented as MA tasks
-  - [ ] No real PHI
+  - [x] 15+ feature sections written (including Fee Ticket, Referrals, Consent Forms)
+  - [x] At least 30 `[SCREENSHOT]` placeholders
+  - [x] At least 8 Pro Tips callouts
+  - [x] All 5 pain points have dedicated callout boxes
+  - [x] Every feature has numbered step-by-step instructions
+  - [x] Cross-references to "Day in the Life" where relevant
+  - [x] No provider-only features documented as MA tasks
+  - [x] No real PHI
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -739,11 +739,11 @@ Wave 3 (After Wave 2 — Parallel):
   - `.sisyphus/drafts/modmod-ema-ma-guide.md` — Practice-specific room details
 
   **Acceptance Criteria**:
-  - [ ] 10+ troubleshooting scenarios covered
-  - [ ] Each scenario has: Problem description, Quick Fix (1-2 lines), Detailed Steps
-  - [ ] Includes Maha's update prompt tip
-  - [ ] Edge cases covered: no-shows, walk-ins, room transfers, multi-visit patients
-  - [ ] `[SCREENSHOT]` placeholders for key error screens
+  - [x] 10+ troubleshooting scenarios covered
+  - [x] Each scenario has: Problem description, Quick Fix (1-2 lines), Detailed Steps
+  - [x] Includes Maha's update prompt tip
+  - [x] Edge cases covered: no-shows, walk-ins, room transfers, multi-visit patients
+  - [x] `[SCREENSHOT]` placeholders for key error screens
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -824,12 +824,12 @@ Wave 3 (After Wave 2 — Parallel):
   - `.sisyphus/drafts/modmod-ema-ma-guide.md` — Visit types list and charting details
 
   **Acceptance Criteria**:
-  - [ ] All 7 visit types have dedicated subsections
-  - [ ] Each visit type has: Overview, MA Pre-Exam Steps, During Exam, Post-Exam
-  - [ ] Biopsy flow matches "no additional typing needed" per Maha
-  - [ ] Medication management flow includes "initiate, modify, discontinue" detail per Maha
-  - [ ] `[VERIFY WITH MAHA]` tags on biologic and cosmetic workflows
-  - [ ] `[SCREENSHOT]` placeholder for each visit type's key screen
+  - [x] All 7 visit types have dedicated subsections
+  - [x] Each visit type has: Overview, MA Pre-Exam Steps, During Exam, Post-Exam
+  - [x] Biopsy flow matches "no additional typing needed" per Maha
+  - [x] Medication management flow includes "initiate, modify, discontinue" detail per Maha
+  - [x] `[VERIFY WITH MAHA]` tags on biologic and cosmetic workflows
+  - [x] `[SCREENSHOT]` placeholder for each visit type's key screen
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -897,12 +897,12 @@ Wave 3 (After Wave 2 — Parallel):
   - Maha's existing 5 slides described in `.sisyphus/drafts/modmod-ema-ma-guide.md`
 
   **Acceptance Criteria**:
-  - [ ] `guide/modmed-ema-slides-outline.md` has 40-55 slide descriptions
-  - [ ] Each slide has: number, title, 1-3 bullet points, speaker notes, screenshot reference
-  - [ ] Slides 1-5 marked as "Maha's existing — keep as-is"
-  - [ ] Purple theme noted in style guide section
-  - [ ] Speaker notes explain what to say during training
-  - [ ] No content contradicts Maha's existing slides
+  - [x] `guide/modmed-ema-slides-outline.md` has 40-55 slide descriptions
+  - [x] Each slide has: number, title, 1-3 bullet points, speaker notes, screenshot reference
+  - [x] Slides 1-5 marked as "Maha's existing — keep as-is"
+  - [x] Purple theme noted in style guide section
+  - [x] Speaker notes explain what to say during training
+  - [x] No content contradicts Maha's existing slides
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -956,13 +956,13 @@ Wave 3 (After Wave 2 — Parallel):
   - `guide/modmod-ema-ma-training-guide.md` — Source of all `[SCREENSHOT]` placeholders
 
   **Acceptance Criteria**:
-  - [ ] `guide/screenshot-capture-checklist.md` created
-  - [ ] Every `[SCREENSHOT]` from the guide has a corresponding checklist item
-  - [ ] Each item has: ID, description, screen, preceding action, visible elements, annotation instructions
-  - [ ] HIPAA reminder at top: "Use demo/test patient data ONLY"
-  - [ ] iPad screenshot instruction included
-  - [ ] Grouped by workflow area (matching guide structure)
-  - [ ] 60+ checklist items (matching guide placeholder count)
+  - [x] `guide/screenshot-capture-checklist.md` created
+  - [x] Every `[SCREENSHOT]` from the guide has a corresponding checklist item
+  - [x] Each item has: ID, description, screen, preceding action, visible elements, annotation instructions
+  - [x] HIPAA reminder at top: "Use demo/test patient data ONLY"
+  - [x] iPad screenshot instruction included
+  - [x] Grouped by workflow area (matching guide structure)
+  - [x] 60+ checklist items (matching guide placeholder count)
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -1016,11 +1016,11 @@ Wave 3 (After Wave 2 — Parallel):
   - `guide/modmod-ema-ma-training-guide.md` — Source for key navigation paths and shortcuts
 
   **Acceptance Criteria**:
-  - [ ] `guide/quick-reference-card.md` created
-  - [ ] Fits conceptually on 1-2 printed pages
-  - [ ] Includes: login URL, navigation icons, rooming steps, vitals, troubleshooting
-  - [ ] Practice-specific (room assignments, location name)
-  - [ ] Uses tables and compact formatting
+  - [x] `guide/quick-reference-card.md` created
+  - [x] Fits conceptually on 1-2 printed pages
+  - [x] Includes: login URL, navigation icons, rooming steps, vitals, troubleshooting
+  - [x] Practice-specific (room assignments, location name)
+  - [x] Uses tables and compact formatting
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -1045,32 +1045,32 @@ Wave 3 (After Wave 2 — Parallel):
   - Run the complete verification checklist:
   
   **Structural Completeness:**
-  - [ ] Markdown guide has all sections from Task 3 skeleton
-  - [ ] Word count: 10,000-15,000 words
-  - [ ] Screenshot placeholder count: 60+
-  - [ ] Pro Tip count: 15+
-  - [ ] All 7 visit types covered
-  - [ ] Day in the Life covers full shift
-  - [ ] Feature breakdown covers all MA-relevant tabs
+  - [x] Markdown guide has all sections from Task 3 skeleton
+  - [x] Word count: 10,000-15,000 words
+  - [x] Screenshot placeholder count: 60+
+  - [x] Pro Tip count: 15+
+  - [x] All 7 visit types covered
+  - [x] Day in the Life covers full shift
+  - [x] Feature breakdown covers all MA-relevant tabs
   
   **Content Accuracy:**
-  - [ ] All EMA navigation paths verified against research
-  - [ ] No contradictions with Maha's existing 5 slides
-  - [ ] Practice-specific details correct (URLs, rooms, location name)
-  - [ ] Version v7.12.7 disclaimer present
+  - [x] All EMA navigation paths verified against research
+  - [x] No contradictions with Maha's existing 5 slides
+  - [x] Practice-specific details correct (URLs, rooms, location name)
+  - [x] Version v7.12.7 disclaimer present
   
   **Consistency:**
-  - [ ] Slides outline matches Markdown guide structure
-  - [ ] Screenshot checklist matches guide placeholders (1:1)
-  - [ ] Terminology consistent (same button names, tab names throughout)
+  - [x] Slides outline matches Markdown guide structure
+  - [x] Screenshot checklist matches guide placeholders (1:1)
+  - [x] Terminology consistent (same button names, tab names throughout)
   
   **Guardrail Compliance:**
-  - [ ] Zero clinical decision guidance
-  - [ ] Zero real PHI
-  - [ ] Zero provider-only features documented as MA tasks
-  - [ ] Zero non-iPad content
-  - [ ] `[VERIFY WITH MAHA]` tags on unconfirmed features
-  - [ ] HIPAA notice in screenshot checklist
+  - [x] Zero clinical decision guidance
+  - [x] Zero real PHI
+  - [x] Zero provider-only features documented as MA tasks
+  - [x] Zero non-iPad content
+  - [x] `[VERIFY WITH MAHA]` tags on unconfirmed features
+  - [x] HIPAA notice in screenshot checklist
   
   - Fix any issues found
   - Create a summary of `[VERIFY WITH MAHA]` items for Sohail to relay
@@ -1094,10 +1094,10 @@ Wave 3 (After Wave 2 — Parallel):
   - `.sisyphus/plans/modmod-ema-ma-guide.md` — This plan's acceptance criteria
 
   **Acceptance Criteria**:
-  - [ ] All checklist items above verified and passing
-  - [ ] Fix list documented and resolved
-  - [ ] `[VERIFY WITH MAHA]` summary created for Sohail
-  - [ ] All 4 deliverable files exist and are complete
+  - [x] All checklist items above verified and passing
+  - [x] Fix list documented and resolved
+  - [x] `[VERIFY WITH MAHA]` summary created for Sohail
+  - [x] All 4 deliverable files exist and are complete
 
   **Agent-Executed QA Scenarios:**
   ```
@@ -1166,11 +1166,11 @@ grep -c "SS-" guide/screenshot-capture-checklist.md  # Expected: ≥ 60
 ```
 
 ### Final Checklist
-- [ ] All "Must Have" items present in guide
-- [ ] All "Must NOT Have" guardrails respected
-- [ ] Maha's existing 5 slides referenced (not contradicted)
-- [ ] Practice-specific: URLs, room numbers, location name all correct
-- [ ] Version disclaimer for EMA v7.12.7
-- [ ] HIPAA notice on screenshot instructions
-- [ ] `[VERIFY WITH MAHA]` tags on unconfirmed items
-- [ ] All 4 deliverable files complete and consistent with each other
+- [x] All "Must Have" items present in guide
+- [x] All "Must NOT Have" guardrails respected
+- [x] Maha's existing 5 slides referenced (not contradicted)
+- [x] Practice-specific: URLs, room numbers, location name all correct
+- [x] Version disclaimer for EMA v7.12.7
+- [x] HIPAA notice on screenshot instructions
+- [x] `[VERIFY WITH MAHA]` tags on unconfirmed items
+- [x] All 4 deliverable files complete and consistent with each other
